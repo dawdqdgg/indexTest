@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#f5f7fb">
     <title>로또온 — 로또 6/45 번호 생성기</title>
+    <script>
+        // 첫 화면이 그려지기 전에 테마를 적용해 깜빡임을 막는다.
+        (() => {
+            let theme = null;
+            try {theme = localStorage.getItem('lotto-on.theme.v1')} catch { }
+            if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
     <style>
         :root {
             --ink: #19263a;
@@ -13,7 +22,36 @@
             --blue: #315bd6;
             --line: #e3e8f1;
             --bg: #f4f6fa;
-            --white: #fff
+            --white: #fff;
+            --primary: #315bd6;
+            --primary-hover: #2347ba;
+            --soft: #eef2ff;
+            --result: #f8faff;
+            --result-line: #e9eef8;
+            --control: #f0f3f8;
+            --control-line: #d5deef;
+            --selected: #fff;
+            --toast: #142744;
+            color-scheme: light
+        }
+
+        :root[data-theme="dark"] {
+            --ink: #e6ebf5;
+            --muted: #9dabc1;
+            --blue: #8fabff;
+            --line: #2a3650;
+            --bg: #0e1524;
+            --white: #172033;
+            --primary: #3a63dc;
+            --primary-hover: #4a72e8;
+            --soft: #22304f;
+            --result: #1b263c;
+            --result-line: #2a3650;
+            --control: #25314a;
+            --control-line: #3a4968;
+            --selected: #2c3a58;
+            --toast: #33446a;
+            color-scheme: dark
         }
 
         * {
@@ -52,7 +90,7 @@
         }
 
         header {
-            background: white;
+            background: var(--white);
             border-bottom: 1px solid var(--line)
         }
 
@@ -79,7 +117,7 @@
             display: grid;
             grid-template-columns: repeat(2, 7px);
             gap: 4px;
-            background: var(--blue);
+            background: var(--primary);
             padding: 11px;
             border-radius: 12px;
             transform: rotate(-8deg)
@@ -109,6 +147,27 @@
 
         nav button.active {
             color: var(--blue)
+        }
+
+        .theme-toggle {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--control);
+            color: var(--ink);
+            font-size: 18px;
+            line-height: 1
+        }
+
+        .theme-toggle:hover {
+            background: var(--soft)
+        }
+
+        .bar nav {
+            margin-left: auto
         }
 
         main {
@@ -223,7 +282,7 @@
 
         .card {
             border: 1px solid var(--line);
-            background: white;
+            background: var(--white);
             border-radius: 20px;
             padding: 26px;
             min-width: 0
@@ -254,7 +313,7 @@
         }
 
         .pill {
-            background: #eef2ff;
+            background: var(--soft);
             color: var(--blue);
             border-radius: 20px;
             font-size: 13px;
@@ -304,8 +363,8 @@
         }
 
         .result {
-            background: #f8faff;
-            border: 1px solid #e9eef8;
+            background: var(--result);
+            border: 1px solid var(--result-line);
             border-radius: 16px;
             padding: 25px 10px 20px;
             min-height: 133px;
@@ -366,7 +425,7 @@
         }
 
         .seg button.selected {
-            background: white;
+            background: var(--selected);
             color: var(--blue);
             box-shadow: 0 1px 4px #183b7020;
             font-weight: 800
@@ -378,7 +437,7 @@
         }
 
         .primary {
-            background: var(--blue);
+            background: var(--primary);
             color: white;
             font-weight: 850;
             padding: 15px 18px;
@@ -387,12 +446,12 @@
         }
 
         .primary:hover {
-            background: #2347ba
+            background: var(--primary-hover)
         }
 
         .secondary {
-            background: white;
-            border: 1px solid #d5deef;
+            background: var(--white);
+            border: 1px solid var(--control-line);
             color: var(--blue);
             padding: 14px 18px;
             border-radius: 11px;
@@ -400,11 +459,11 @@
         }
 
         .secondary:hover {
-            background: #eef2ff
+            background: var(--soft)
         }
 
         .iconbtn {
-            background: #f0f3f8;
+            background: var(--control);
             color: var(--muted);
             border-radius: 8px;
             padding: 6px 10px;
@@ -455,7 +514,7 @@
         }
 
         .empty {
-            border: 1px dashed #d5dfed;
+            border: 1px dashed var(--control-line);
             border-radius: 14px;
             text-align: center;
             padding: 42px 10px;
@@ -527,7 +586,7 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            background: #142744;
+            background: var(--toast);
             color: white;
             padding: 12px 22px;
             border-radius: 12px;
@@ -563,7 +622,8 @@
             }
 
             .bar {
-                padding: 14px 16px
+                padding: 14px 16px;
+                gap: 12px
             }
 
             .brand {
@@ -575,7 +635,13 @@
             }
 
             nav button {
-                font-size: 13px
+                font-size: 13px;
+                white-space: nowrap
+            }
+
+            .theme-toggle {
+                width: 36px;
+                height: 36px
             }
 
             .hero {
@@ -637,6 +703,23 @@
             }
         }
 
+        @media(max-width:480px) {
+            .bar {
+                flex-wrap: wrap;
+                gap: 8px 12px
+            }
+
+            .brand {
+                white-space: nowrap
+            }
+
+            .bar nav {
+                order: 1;
+                width: 100%;
+                justify-content: space-between
+            }
+        }
+
         @media(prefers-reduced-motion:reduce) {
             * {
                 animation: none !important;
@@ -654,6 +737,7 @@
             </div>
             <nav><button class="active" data-target="generator">번호 생성</button><button data-target="saved">내 번호 <span
                         id="nav-count"></span></button><button data-target="guide">이용 안내</button></nav>
+            <button class="theme-toggle" id="theme-toggle" type="button"></button>
         </div>
     </header>
     <main>
@@ -734,6 +818,25 @@
         function render() {$('#count').textContent = saved.length; $('#nav-count').textContent = saved.length ? '(' + saved.length + ')' : ''; $('#clear').disabled = !saved.length; $('#saved-list').innerHTML = saved.length ? saved.map((v, i) => '<div class="saved-row"><div class="balls">' + balls(v.nums) + '</div><div class="actions"><button class="iconbtn" data-copy="' + i + '" aria-label="번호 복사">복사</button><button class="iconbtn" data-remove="' + i + '" aria-label="번호 삭제">×</button></div><small>' + new Date(v.date).toLocaleDateString('ko-KR') + '</small></div>').join('') : '<div class="empty"><span class="emptyicon">♡</span>아직 저장한 번호가 없어요.<br>번호를 생성하고 조합 저장을 눌러보세요.</div>'}
         $('#quantity').addEventListener('click', e => {const b = e.target.closest('[data-count]'); if (!b) return; qty = +b.dataset.count; $$('#quantity button').forEach(x => {x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', x === b)}); generate()});
         $('#generate').onclick = () => generate(); $('#save-all').onclick = () => add(current); $('#extra-rows').onclick = e => {const b = e.target.closest('[data-save]'); if (b) add([current[+b.dataset.save]])}; $('#clear').onclick = () => {if (confirm('저장한 모든 조합을 삭제할까요?')) {saved = []; persist(); render(); notice('보관함을 비웠습니다.')} }; $('#saved-list').onclick = async e => {let b = e.target.closest('button'); if (!b) return; if ('remove' in b.dataset) {saved.splice(+b.dataset.remove, 1); persist(); render(); notice('조합을 삭제했습니다.')} if ('copy' in b.dataset) {try {await navigator.clipboard.writeText(saved[+b.dataset.copy].nums.join(', ')); notice('번호를 복사했습니다.')} catch {notice('복사 기능을 사용할 수 없습니다.')} } }; $$('nav button').forEach(b => b.onclick = () => {$$('nav button').forEach(x => x.classList.toggle('active', x === b)); document.getElementById(b.dataset.target).scrollIntoView({behavior: 'smooth', block: 'start'})}); generate(false); render();
+
+        const THEME_KEY = 'lotto-on.theme.v1', systemDark = matchMedia('(prefers-color-scheme: dark)');
+        function savedTheme() {try {const t = localStorage.getItem(THEME_KEY); return t === 'dark' || t === 'light' ? t : null} catch {return null} }
+        function applyTheme(theme) {
+            const dark = theme === 'dark', label = dark ? '화이트 모드로 전환' : '다크 모드로 전환', b = $('#theme-toggle');
+            document.documentElement.dataset.theme = theme;
+            $('meta[name="theme-color"]').content = dark ? '#0e1524' : '#f5f7fb';
+            b.textContent = dark ? '☀️' : '🌙';
+            b.title = label;
+            b.setAttribute('aria-label', label);
+        }
+        $('#theme-toggle').onclick = () => {
+            const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            try {localStorage.setItem(THEME_KEY, next)} catch { }
+            applyTheme(next);
+        };
+        // 직접 고른 테마가 없을 때만 기기 설정 변경을 따라간다.
+        systemDark.addEventListener('change', e => {if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light')});
+        applyTheme(document.documentElement.dataset.theme);
     </script>
 </body>
 
