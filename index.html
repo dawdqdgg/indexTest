@@ -32,6 +32,8 @@
             --control-line: #d5deef;
             --selected: #fff;
             --toast: #142744;
+            --ok: #237a47;
+            --error: #c4323f;
             color-scheme: light
         }
 
@@ -51,6 +53,8 @@
             --control-line: #3a4968;
             --selected: #2c3a58;
             --toast: #33446a;
+            --ok: #6bd698;
+            --error: #ff8d96;
             color-scheme: dark
         }
 
@@ -571,6 +575,75 @@
             margin: 5px 0 0
         }
 
+        .contact {
+            margin-top: 22px
+        }
+
+        .contact form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .contact label {
+            display: block;
+            min-width: 0;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .contact .wide {
+            grid-column: 1 / -1
+        }
+
+        .contact input,
+        .contact textarea {
+            display: block;
+            width: 100%;
+            margin-top: 6px;
+            padding: 12px 14px;
+            border: 1px solid var(--control-line);
+            border-radius: 11px;
+            background: var(--result);
+            color: var(--ink);
+            font: inherit;
+            font-size: 16px;
+            font-weight: 400
+        }
+
+        .contact textarea {
+            min-height: 130px;
+            resize: vertical
+        }
+
+        .contact input:focus-visible,
+        .contact textarea:focus-visible {
+            outline: 3px solid #87a5ff;
+            outline-offset: 1px
+        }
+
+        .contact .trap {
+            display: none
+        }
+
+        .form-status {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .form-status:empty {
+            display: none
+        }
+
+        .form-status.ok {
+            color: var(--ok)
+        }
+
+        .form-status.error {
+            color: var(--error)
+        }
+
         .notice {
             padding: 18px 2px;
             color: var(--muted);
@@ -709,6 +782,10 @@
         }
 
         @media(max-width:480px) {
+            .contact form {
+                grid-template-columns: 1fr
+            }
+
             .bar {
                 flex-wrap: wrap;
                 gap: 8px 12px
@@ -741,7 +818,8 @@
                 <div class="mark"><i></i><i></i><i></i><i></i></div>로또<span>온</span>
             </div>
             <nav><button class="active" data-target="generator">번호 생성</button><button data-target="saved">내 번호 <span
-                        id="nav-count"></span></button><button data-target="guide">이용 안내</button></nav>
+                        id="nav-count"></span></button><button data-target="guide">이용 안내</button><button
+                    data-target="contact">제휴 문의</button></nav>
             <button class="theme-toggle" id="theme-toggle" type="button"></button>
         </div>
     </header>
@@ -805,6 +883,20 @@
                 <p>번호는 무작위로 생성되며 미래의 당첨을 예측하거나 보장하지 않습니다. 저장한 조합은 현재 브라우저에만 보관됩니다.</p>
             </div>
         </section>
+        <section class="card contact" id="contact">
+            <h2>제휴 문의</h2>
+            <p class="sub">제휴나 협업을 제안하고 싶다면 아래 내용을 남겨주세요.</p>
+            <form id="contact-form" action="https://formspree.io/f/xkjbpvzn" method="POST">
+                <input type="hidden" name="_subject" value="[로또온] 제휴 문의">
+                <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label>회사명 / 이름<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+                <label>이메일<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+                <label class="wide">문의 내용<textarea name="message" maxlength="3000" required></textarea></label>
+                <button class="primary wide" type="submit">문의 보내기</button>
+                <p class="form-status wide" id="contact-status" role="status"></p>
+            </form>
+            <p class="sub" style="margin:14px 0 0">입력한 내용은 폼 전송 서비스 Formspree를 통해 전달됩니다.</p>
+        </section>
         <div class="notice">이 서비스는 번호 생성 도구이며 복권을 판매하거나 구매를 연결하지 않습니다. 복권은 오락 목적으로만 이용하세요.</div>
     </main>
     <footer>로또온 · 비공식 로또 6/45 번호 생성 도구</footer>
@@ -823,6 +915,28 @@
         function render() {$('#count').textContent = saved.length; $('#nav-count').textContent = saved.length ? '(' + saved.length + ')' : ''; $('#clear').disabled = !saved.length; $('#saved-list').innerHTML = saved.length ? saved.map((v, i) => '<div class="saved-row"><div class="balls">' + balls(v.nums) + '</div><div class="actions"><button class="iconbtn" data-copy="' + i + '" aria-label="번호 복사">복사</button><button class="iconbtn" data-remove="' + i + '" aria-label="번호 삭제">×</button></div><small>' + new Date(v.date).toLocaleDateString('ko-KR') + '</small></div>').join('') : '<div class="empty"><span class="emptyicon">♡</span>아직 저장한 번호가 없어요.<br>번호를 생성하고 조합 저장을 눌러보세요.</div>'}
         $('#quantity').addEventListener('click', e => {const b = e.target.closest('[data-count]'); if (!b) return; qty = +b.dataset.count; $$('#quantity button').forEach(x => {x.classList.toggle('selected', x === b); x.setAttribute('aria-pressed', x === b)}); generate()});
         $('#generate').onclick = () => generate(); $('#save-all').onclick = () => add(current); $('#extra-rows').onclick = e => {const b = e.target.closest('[data-save]'); if (b) add([current[+b.dataset.save]])}; $('#clear').onclick = () => {if (confirm('저장한 모든 조합을 삭제할까요?')) {saved = []; persist(); render(); notice('보관함을 비웠습니다.')} }; $('#saved-list').onclick = async e => {let b = e.target.closest('button'); if (!b) return; if ('remove' in b.dataset) {saved.splice(+b.dataset.remove, 1); persist(); render(); notice('조합을 삭제했습니다.')} if ('copy' in b.dataset) {try {await navigator.clipboard.writeText(saved[+b.dataset.copy].nums.join(', ')); notice('번호를 복사했습니다.')} catch {notice('복사 기능을 사용할 수 없습니다.')} } }; $$('nav button').forEach(b => b.onclick = () => {$$('nav button').forEach(x => x.classList.toggle('active', x === b)); document.getElementById(b.dataset.target).scrollIntoView({behavior: 'smooth', block: 'start'})}); generate(false); render();
+
+        $('#contact-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const form = e.currentTarget, button = form.querySelector('[type="submit"]'), status = $('#contact-status');
+            const show = (text, type) => {status.textContent = text; status.className = 'form-status wide ' + type};
+            if (button.disabled) return;
+            button.disabled = true;
+            button.textContent = '보내는 중…';
+            show('', '');
+            try {
+                const res = await fetch(form.action, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
+                if (res.ok) {
+                    form.reset();
+                    show('문의가 전송되었습니다. 감사합니다!', 'ok');
+                } else show(res.status === 422 ? '입력한 내용을 다시 확인해 주세요.' : '전송하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+            } catch {
+                show('전송하지 못했습니다. 인터넷 연결을 확인해 주세요.', 'error');
+            } finally {
+                button.disabled = false;
+                button.textContent = '문의 보내기';
+            }
+        });
 
         const THEME_KEY = 'lotto-on.theme.v1', systemDark = matchMedia('(prefers-color-scheme: dark)');
         function savedTheme() {try {const t = localStorage.getItem(THEME_KEY); return t === 'dark' || t === 'light' ? t : null} catch {return null} }
