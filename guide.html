@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>로또 6/45 규칙과 당첨 확률 계산 — 로또온</title>
+    <meta name="description" content="로또 6/45의 등수별 당첨 조건과 확률을 계산 과정과 함께 설명하고, 시뮬레이터로 직접 체감해 볼 수 있습니다. 세금과 지급 기한도 정리했습니다.">
+    <link rel="canonical" href="https://indextest-1ej.pages.dev/guide">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:title" content="로또 6/45 규칙과 당첨 확률 계산 — 로또온">
+    <meta property="og:description" content="로또 6/45의 등수별 당첨 조건과 확률을 계산 과정과 함께 설명하고, 시뮬레이터로 직접 체감해 볼 수 있습니다. 세금과 지급 기한도 정리했습니다.">
+    <meta property="og:url" content="https://indextest-1ej.pages.dev/guide">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2127697045444115"
+        crossorigin="anonymous"></script>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="bar">
+            <a class="brand" href="/">
+                <div class="mark"><i></i><i></i><i></i><i></i></div>로또<span>온</span>
+            </a>
+            <nav><a href="/">번호 생성</a><a href="/guide" class="active">로또 안내</a><a href="/#contact">제휴 문의</a></nav>
+            <button class="theme-toggle" id="theme-toggle" type="button"></button>
+        </div>
+    </header>
+    <main class="doc">
+        <h1>로또 6/45 규칙과 당첨 확률</h1>
+        <p class="lead">등수별 확률이 어떻게 나오는지 직접 계산해 보고, 시뮬레이터로 체감해 보세요.</p>
+        <section class="card" id="rules">
+            <h2>게임 규칙</h2>
+            <p>1부터 45까지의 숫자 중 서로 다른 6개를 고릅니다. 추첨에서는 당첨번호 6개와 보너스 번호 1개를 뽑고, 내 번호가 몇 개 일치하는지에 따라 등수가 정해집니다. 번호의 순서는 상관없고, 보너스 번호는 2등을 가릴 때만 쓰입니다.</p>
+            <div class="table"><table>
+                <thead><tr><th>등수</th><th>일치 조건</th><th>당첨금</th></tr></thead>
+                <tbody>
+                    <tr><td>1등</td><td>6개</td><td>배분 대상의 75%</td></tr>
+                    <tr><td>2등</td><td>5개 + 보너스</td><td>배분 대상의 12.5%</td></tr>
+                    <tr><td>3등</td><td>5개</td><td>배분 대상의 12.5%</td></tr>
+                    <tr><td>4등</td><td>4개</td><td>50,000원</td></tr>
+                    <tr><td>5등</td><td>3개</td><td>5,000원</td></tr>
+                </tbody>
+            </table></div>
+            <p>총 당첨금은 전체 판매액의 50%입니다. 여기서 4등과 5등 금액을 뺀 나머지가 1~3등의 배분 대상이고, 같은 등수의 당첨자가 여럿이면 나누어 받습니다. 그래서 1등 당첨금은 회차마다 다릅니다.</p>
+        </section>
+        <section class="card" id="odds">
+            <h2>등수별 당첨 확률</h2>
+            <p>45개 중 6개를 고르는 방법은 모두 8,145,060가지입니다. 각 등수의 확률은 그 등수에 해당하는 조합 수를 이 숫자로 나눈 값입니다.</p>
+            <div class="table"><table>
+                <thead><tr><th>등수</th><th class="num">조합 수</th><th class="num">확률</th></tr></thead>
+                <tbody>
+                    <tr><td>1등</td><td class="num">1</td><td class="num">1 / 8,145,060</td></tr>
+                    <tr><td>2등</td><td class="num">6</td><td class="num">1 / 1,357,510</td></tr>
+                    <tr><td>3등</td><td class="num">228</td><td class="num">약 1 / 35,724</td></tr>
+                    <tr><td>4등</td><td class="num">11,115</td><td class="num">약 1 / 733</td></tr>
+                    <tr><td>5등</td><td class="num">182,780</td><td class="num">약 1 / 45</td></tr>
+                    <tr><td><b>전체</b></td><td class="num"><b>194,130</b></td><td class="num"><b>약 1 / 42</b></td></tr>
+                </tbody>
+            </table></div>
+            <h3>전체 조합 수는 어떻게 나오나요?</h3>
+            <p class="formula">(45 × 44 × 43 × 42 × 41 × 40) ÷ (6 × 5 × 4 × 3 × 2 × 1) = 8,145,060</p>
+            <p>앞의 곱셈은 번호를 순서대로 뽑는 경우의 수입니다. 로또는 순서를 따지지 않으므로 6개를 줄 세우는 방법인 720으로 나눕니다.</p>
+            <h3>4등을 예로 들면</h3>
+            <p class="formula">당첨번호 6개 중 4개(15가지) × 나머지 39개 중 2개(741가지) = 11,115</p>
+            <p>11,115를 8,145,060으로 나누면 약 0.136%, 즉 733게임에 한 번꼴입니다. 5등까지 합쳐도 당첨 확률은 약 2.4%라서, 100게임 중 97~98게임은 당첨금이 없습니다.</p>
+        </section>
+        <section class="card" id="simulator">
+            <h2>당첨 시뮬레이터</h2>
+            <p>무작위로 정한 내 번호 하나로 여러 번 추첨에 참여했다고 가정하고 결과를 세어 봅니다. 모든 계산은 이 브라우저 안에서 이루어집니다.</p>
+            <div class="sim-row"><button class="secondary" data-games="1000">1,000게임</button><button class="secondary" data-games="10000">10,000게임</button><button class="secondary" data-games="100000">100,000게임</button></div>
+            <div id="sim-result" role="status"><p class="lead">게임 수를 선택하세요.</p></div>
+        </section>
+        <section class="card" id="faq">
+            <h2>자주 하는 오해</h2>
+            <h3>오래 안 나온 번호는 나올 때가 됐다?</h3>
+            <p>아닙니다. 추첨은 매번 45개의 공으로 새로 시작하고, 지난 결과는 다음 추첨에 영향을 주지 않습니다. 10주 동안 나오지 않은 번호도 이번 회차에 나올 확률은 다른 번호와 똑같습니다.</p>
+            <h3>1, 2, 3, 4, 5, 6은 절대 안 나온다?</h3>
+            <p>특이해 보이지만 확률은 다른 조합과 같은 1 / 8,145,060입니다. 다만 많은 사람이 고르는 조합이라면, 당첨되더라도 당첨금을 더 많은 사람과 나누게 될 수 있습니다.</p>
+            <h3>홀수와 짝수를 섞으면 유리하다?</h3>
+            <p>홀짝이 섞인 결과가 더 자주 나오는 것은 그런 조합의 수가 더 많기 때문입니다. 조합 하나하나의 확률은 모두 같습니다. 로또온이 보여주는 홀짝 비율과 합계도 참고용 정보일 뿐, 당첨 가능성을 뜻하지 않습니다.</p>
+            <h3>번호 생성기를 쓰면 확률이 올라가나요?</h3>
+            <p>올라가지 않습니다. 로또온은 브라우저의 암호학적 난수 기능으로 모든 번호가 같은 확률로 나오게 할 뿐, 당첨번호를 예측하지 않습니다.</p>
+        </section>
+        <section class="card" id="prize">
+            <h2>당첨금 세금과 지급 기한</h2>
+            <p>당첨금이 200만 원을 넘으면 세금을 떼고 받습니다. 3억 원까지는 22%, 3억 원을 넘는 부분에는 33%가 적용됩니다.</p>
+            <p class="formula">10억 원 당첨 시 단순 계산: 3억 × 22% + 7억 × 33% = 2억 9,700만 원 → 수령액 약 7억 300만 원</p>
+            <p>당첨금은 해당 회차 지급 개시일부터 1년 안에 받아야 합니다. 기한이 지난 당첨금은 복권기금으로 들어갑니다.</p>
+            <p class="lead">2026년 12월 기준으로 동행복권의 <a href="https://www.dhlottery.co.kr/lt645/intro" rel="noopener">로또6/45 소개</a>와 <a href="https://www.dhlottery.co.kr/guide/wnrGuide" rel="noopener">당첨자 가이드</a>를 참고했습니다. 제도는 바뀔 수 있으니 정확한 내용은 공식 사이트에서 확인하세요.</p>
+        </section>
+        <section class="card" id="safe">
+            <h2>건강하게 즐기기</h2>
+            <p>복권은 수익을 기대하는 투자가 아니라 오락입니다. 잃어도 괜찮은 금액만 쓰고, 손실을 만회하려고 더 사지 마세요. 19세 미만은 복권을 살 수 없습니다. 조절이 어렵다고 느끼면 도박문제 상담전화 <b>1336</b>에서 도움을 받을 수 있습니다.</p>
+        </section>
+        <p><a href="/">← 번호 생성기로 돌아가기</a></p>
+    </main>
+    <footer>
+        <div class="footlinks"><a href="/">번호 생성기</a><a href="/guide">로또 6/45 안내</a><a href="/privacy">개인정보처리방침</a><a
+                href="/#contact">제휴 문의</a></div>
+        로또온 · 비공식 로또 6/45 번호 생성 도구
+    </footer>
+    <script>
+        (() => {
+            const RANKS = [['1등', 1], ['2등', 6], ['3등', 228], ['4등', 11115], ['5등', 182780]], TOTAL = 8145060;
+            const buffer = new Uint32Array(4096), fmt = n => n.toLocaleString('ko-KR');
+            let at = buffer.length;
+            function randomInt(max) {
+                const limit = 2 ** 32 - (2 ** 32 % max);
+                for (; ;) {
+                    if (at === buffer.length) {crypto.getRandomValues(buffer); at = 0}
+                    const n = buffer[at++];
+                    if (n < limit) return n % max;
+                }
+            }
+            const pool = Array.from({length: 45}, (_, i) => i + 1);
+            // 앞의 6개가 당첨번호, 7번째가 보너스 번호가 되도록 섞는다.
+            function draw(count) {
+                for (let i = 0; i < count; i++) {
+                    const j = i + randomInt(45 - i), t = pool[i];
+                    pool[i] = pool[j];
+                    pool[j] = t;
+                }
+            }
+            function simulate(games) {
+                draw(6);
+                const mine = pool.slice(0, 6).sort((a, b) => a - b), has = new Uint8Array(46), counts = [0, 0, 0, 0, 0];
+                mine.forEach(n => has[n] = 1);
+                for (let g = 0; g < games; g++) {
+                    draw(7);
+                    let hit = 0;
+                    for (let i = 0; i < 6; i++) hit += has[pool[i]];
+                    if (hit === 6) counts[0]++;
+                    else if (hit === 5) counts[has[pool[6]] ? 1 : 2]++;
+                    else if (hit === 4) counts[3]++;
+                    else if (hit === 3) counts[4]++;
+                }
+                return {mine, counts};
+            }
+            document.querySelector('.sim-row').addEventListener('click', e => {
+                const b = e.target.closest('[data-games]');
+                if (!b) return;
+                const games = +b.dataset.games, {mine, counts} = simulate(games);
+                const rows = RANKS.map(([name, ways], i) => {
+                    const expected = games * ways / TOTAL;
+                    return '<tr><td>' + name + '</td><td class="num">' + fmt(counts[i]) + '번</td><td class="num">' + (expected < 0.01 ? '0.01번 미만' : expected.toLocaleString('ko-KR', {maximumFractionDigits: expected < 10 ? 2 : 0}) + '번') + '</td></tr>';
+                }).join('');
+                const top = counts[0] + counts[1] + counts[2];
+                document.querySelector('#sim-result').innerHTML = '<p>내 번호: <b>' + mine.join(', ') + '</b></p><div class="table"><table><thead><tr><th>등수</th><th class="num">결과</th><th class="num">이론상 평균</th></tr></thead><tbody>' + rows + '</tbody></table></div><p>구매 금액 <b>' + fmt(games * 1000) + '원</b>, 4·5등 당첨금 합계 <b>' + fmt(counts[3] * 50000 + counts[4] * 5000) + '원</b>' + (top ? ' (1~3등 ' + fmt(top) + '번의 당첨금은 회차마다 달라 제외)' : '') + '</p>';
+            });
+        })();
+    </script>
+</body>
+
+</html>

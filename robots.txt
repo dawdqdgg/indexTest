@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://indextest-1ej.pages.dev/sitemap.xml
